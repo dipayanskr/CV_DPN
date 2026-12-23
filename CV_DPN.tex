@@ -15,16 +15,35 @@
 \renewcommand*{\firstnamestyle}[1]{{\fontsize{34}{36}\bfseries\upshape\color{black}#1}}
 \renewcommand*{\lastnamestyle}[1]{{\fontsize{34}{36}\bfseries\upshape\color{black}#1}}
 
-% Add vertical space between the name and the address/contact links in the header
+% Tighten vertical spacing in the header and sections to keep the CV cleanly on 2 pages
 \makeatletter
-\patchcmd{\makehead}{\\\addressfont\color{addresscolor}}{\\[1em]\addressfont\color{addresscolor}}{}{%
+\patchcmd{\makehead}{\\\addressfont\color{addresscolor}}{\\[0.45em]\addressfont\color{addresscolor}}{}{%
   \PackageWarning{CV_DPN}{Could not patch \string\makehead\space for name spacing}}
+\patchcmd{\makecvhead}{\vspace{2.5em}}{\vspace{0.25em}}{}{%
+  \PackageWarning{CV_DPN}{Could not patch \string\makecvhead\space for post-header spacing}}
+\RenewDocumentCommand{\section}{sm}{%
+  \par\addvspace{1.15ex}%
+  \phantomsection{}%
+  \addcontentsline{toc}{section}{#2}%
+  \strut\sectionstyle{#2}%
+  \sectionrule%
+  \par\nobreak\addvspace{0.4ex}\@afterheading}
+\RenewDocumentCommand{\subsection}{sm}{%
+  \par\addvspace{0.55ex}%
+  \phantomsection{}%
+  \addcontentsline{toc}{subsection}{#2}%
+  \strut\subsectionstyle{#2}%
+  \subsectionrule%
+  \par\nobreak\addvspace{0.25ex}\@afterheading}
+\renewcommand*{\cvitem}[3][.15em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}: }{#3}%
+  \par\addvspace{#1}}
 \makeatother
 
 % \renewcommand{\namefont}{\Huge\bfseries\color{black}}
 % \renewcommand{\titlefont}{\large\mdseries\upshape\color{black}}
 
-\usepackage[scale=0.85, top=1.8cm, bottom=1.5cm]{geometry}
+\usepackage[left=1.35cm, right=1.35cm, top=1.05cm, bottom=1.4cm, footskip=0.55cm]{geometry}
 \usepackage{multicol}
 \usepackage{lastpage}   % reliable \pageref{LastPage}; moderncv's own lastpage label never fires here
 % \usepackage{mathptmx}   # times new roman font
@@ -145,8 +164,18 @@
 
 
 
+% ---------- Talks & Presentations ----------
+\section{Talks \& Presentations}
+
+\cvitem{2025}{%
+	\textbf{A Webtool for Transfer Learning Based Protein-Protein Interaction Network Prediction Using Hybrid Attention} - Oral presentation, \textit{Anusandhan 2025} (SARANSH, Wiley-sponsored), Bose Institute, Kolkata, India, 7 March 2025.
+}
+\cvitem{2026}{%
+	\textbf{MoE-Bind: Guiding De Novo Protein Binder Generation with Sparse Experts} - Oral presentation, \textit{BIOINFO/GIW ISCB-Asia 2026}, Molecular and Sequence Design Session, Korean Society for Bioinformatics (KSBi), 18 November 2026.
+}
+
 % ---------- Skills ----------
-% \newpage
+\newpage
 
 % ---------- Software & Tools ----------
 \section{Research Software Developed}
@@ -154,7 +183,7 @@
 \subsection{Web Servers}
 
 \cvitem{Deep-Interact Studio}{%
-	Interactive web platform for building, training, and comparing custom deep learning models for protein--protein, drug--target, RNA--protein, and protein--DNA interaction prediction, with integrated interpretability.
+	Interactive platform for training and benchmarking deep learning models across protein--protein, drug--target, RNA--protein, and protein--DNA interactions with integrated interpretability.
 	\newline\href{https://deepinteract.compbiosysnbu.in/}{\texttt{deepinteract.compbiosysnbu.in}}
 }
 
@@ -193,14 +222,6 @@
 	\textbf{Dissertation mentoring} - mentoring of an M.Sc. Bioinformatics dissertation student (Central University of South Bihar) on \textit{Deep Learning-Based Model for Prediction of Targeted Sequencing Depth Using Probe Sequences}; submitted May 2025.
 }
 
-% ---------- Talks & Presentations ----------
-\section{Talks \& Presentations}
-
-\cvitem{2025}{%
-	\textbf{A Webtool for Transfer Learning Based Protein-Protein Interaction Network Prediction Using Hybrid Attention} - Oral presentation, \textit{Anusandhan 2025} (SARANSH, Wiley-sponsored), Bose Institute, Kolkata, India, 7 March 2025.
-}
-
-
 % ---------- Awards & Certificates ----------
 \section{Awards}
 
@@ -213,6 +234,10 @@
 }
 \cvitem{2022}{%
 	Qualified \textbf{GATE} (Graduate Aptitude Test in Engineering) - Life Sciences (XL)
+}
+\cvitem{2026}{%
+	\textbf{KSBi Travel Award}, \textit{BIOINFO/GIW ISCB-Asia 2026} - November 2026
+	\newline\textit{Oral Travel Award \ $\vert$ \ Korean Society for Bioinformatics (KSBi)}
 }
 
 % \section{Fellowships}
@@ -233,7 +258,10 @@
 	\textbf{IndiaAI Compute Initiative} - Awarded GPU cloud compute (NVIDIA L4 GPU) under the IndiaAI Mission for the project \textit{Deep learning-based framework for protein-protein interaction network prediction} (Project ID: P1-S2025070964, Sep 2025 - Aug 2026).
 }
 \cvitem{2025}{%
-	\textbf{Google TRC (TPU Research Cloud) Award} - Awarded access to GCP - TPUs (v4, v5e, v6e) for machine learning research.
+	\textbf{Google TPU Research Cloud (TRC) Award} - Awarded Cloud TPUs (v4, v5e, v6e) for ML research.
+}
+\cvitem{2026}{%
+	\textbf{IndiaAI Compute Initiative} - Awarded NVIDIA H200 and L40S cloud GPU compute under the IndiaAI Mission for \textit{Discrete Diffusion Framework for De Novo Protein Binder Generation} (P2-S2025070964).
 }
 
 
@@ -241,14 +269,15 @@
 % #############
 \section{Skills}
 
-\cvitem{Programming}{Python (PyTorch), R, C }
-\cvitem{Deep Learning}{Transformers, attention mechanisms, transfer learning, pre-training and finetuning.}
-\cvitem{Generative AI}{Autoregressive generative models for de novo protein and protein binder design.}
-\cvitem{Scalable Training}{GPU-based training, parallel training on HPC environments}
-\cvitem{Bioinformatics}{Biological sequence analysis, protein-protein interaction and biomolecular network prediction.}
-% \cvitem{Scientific Computing}{NumPy, Pandas, Matplotlib, Seaborn.}
+\cvitem{Programming}{Python (PyTorch), R, C, Bash.}
+\cvitem{Deep Learning}{Transformers, hybrid attention mechanisms, sparse Mixture-of-Experts (MoE), pretrained protein language models (pLMs), transfer learning, pre-training, fine-tuning, uncertainty calibration.}
+\cvitem{Generative Modeling}{Autoregressive models, diffusion and discrete diffusion models, flow matching, conditional biological sequence generation, and RL-based sequence optimization.}
+\cvitem{Computational Protein Design}{De novo protein and protein binder generation, target-conditioned sequence design, structure-based evaluation and binding assessment.}
+\cvitem{Bioinformatics}{Biological sequence analysis, protein--protein, drug--target, RNA--protein, and protein--DNA interaction prediction, gene regulatory and biomolecular network inference, model interpretability.}
+\cvitem{Scalable Training}{GPU (NVIDIA H200/L40S/L4) \& Cloud TPU (v4, v5e, v6e) training, parallel HPC training.}
+\cvitem{Scientific Computing}{NumPy, Pandas, SciPy, scikit-learn, Matplotlib, Seaborn.}
 \cvitem{Deployment}{Nginx, Docker, Flask, FastAPI, Linux server deployment, model-backed web applications.}
-% \cvitem{Tooling}{Git, GitHub Actions (CI), \texttt{uv}, Conda.}
+\cvitem{Tooling}{Git, GitHub Actions (CI), \texttt{uv}, Conda, Hugging Face Hub, Weights \& Biases.}
 
 % #############
 % #############
