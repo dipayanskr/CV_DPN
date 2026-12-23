@@ -331,4 +331,7 @@ TSWLatexianTemp*
 #*Notes.bib
 .DS_Store
 
+# Local Claude worktrees
+/.claude/worktrees/
+
 CV_DPN.pdf
